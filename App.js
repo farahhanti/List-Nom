@@ -1,11 +1,26 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState } from "react";
+import { View, Text, Button, FlatList, StyleSheet } from "react-native";
 
-export default function App() {
+export default function Index() {
+  const [names, setNames] = useState(["Farah","Zakaria","Leila","Ali"]);
+  const [count, setCount] = useState(3);
+
+  const addName = () => {
+    setNames([...names, `Nom ${count}`]);
+    setCount(count + 1);
+  };
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Text style={styles.title}>Liste de noms</Text>
+
+      <FlatList
+        data={names}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => <Text style={styles.item}>• {item}</Text>}
+      />
+
+      <Button title="Ajouter un nom" onPress={addName} />
     </View>
   );
 }
@@ -13,8 +28,17 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: "center",
+    padding: 20,
+  },
+  title: {
+    fontSize: 22,
+    marginBottom: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+  },
+  item: {
+    fontSize: 18,
+    marginVertical: 5,
   },
 });
